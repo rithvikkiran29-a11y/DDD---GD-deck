@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DDD — Pitch Deck</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    html { scroll-behavior: smooth; }
+    
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #fff;
+      color: #2A2420;
+      line-height: 1.6;
+    }
+
+    :root {
+      --doli: #7C4D3A;
+      --dholki: #2E5D47;
+      --daiquiri: #3B4A7A;
+      --gold: #D4A574;
+      --rust: #C85A4E;
+      --cream: #FDFAF7;
+      --text: #2A2420;
+      --muted: #7A6F6A;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    .deck {
+      width: 100%;
+      overflow-x: hidden;
+    }
+
+    .slide {
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 80px 60px;
+      position: relative;
+    }
+
+    /* ─────────────────────────────────────────────────────────
+       SLIDE 1: IMPACT PAIN POINTS
+    ───────────────────────────────────────────────────────────── */
+    .slide.pain-intro {
+      background: linear-gradient(135deg, #f5f1ed 0%, #fdfaf7 100%);
+    }
+
+    .slide-content {
+      max-width: 1300px;
+      width: 100%;
+    }
+
+    .slide-title {
+      font-family: var(--serif);
+      font-size: 56px;
+      font-weight: 600;
+      color: var(--doli);
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .slide-subtitle {
+      font-family: var(--serif);
+      font-size: 28px;
+      font-weight: 300;
+      font-style: italic;
+      color: var(--gold);
+      margin-bottom: 80px;
+      text-align: center;
+    }
+
+    .pain-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+    }
+
+    .pain-card {
+      background: white;
+      border-left: 5px solid var(--doli);
+      border-radius: 8px;
+      padding: 40px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .pain-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+      border-left-color: var(--gold);
+    }
+
+    .pain-card.pp2 { border-left-color: var(--dholki); }
+    .pain-card.pp3 { border-left-color: var(--daiquiri); }
+    .pain-card.pp4 { border-left-color: var(--gold); }
+    .pain-card.pp5 { border-left-color: var(--rust); }
+
+    .pain-number {
+      display: inline-block;
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, var(--doli), #9B6B55);
+      color: white;
+      border-radius: 50%;
+      line-height: 50px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 20px;
+      margin-bottom: 15px;
+    }
+
+    .pain-card.pp2 .pain-number { background: linear-gradient(135deg, var(--dholki), #4A8570); }
+    .pain-card.pp3 .pain-number { background: linear-gradient(135deg, var(--daiquiri), #5A6A9A); }
+    .pain-card.pp4 .pain-number { background: linear-gradient(135deg, var(--gold), #E8C4A0); }
+    .pain-card.pp5 .pain-number { background: linear-gradient(135deg, var(--rust), #D97060); }
+
+    .pain-title {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .pain-desc {
+      font-size: 15px;
+      color: var(--muted);
+      margin-bottom: 15px;
+      line-height: 1.7;
+    }
+
+    .pain-solution {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--doli);
+      background: rgba(124, 77, 58, 0.08);
+      padding: 10px 15px;
+      border-radius: 4px;
+      display: inline-block;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* ─────────────────────────────────────────────────────────
+       SLIDE 2: THE GAP
+    ───────────────────────────────────────────────────────────── */
+    .slide.gap-slide {
+      background: linear-gradient(135deg, #fdfaf7 0%, #f5f1ed 100%);
+    }
+
+    .gap-compare {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 40px;
+      align-items: center;
+      margin-bottom: 60px;
+    }
+
+    .gap-box {
+      background: white;
+      padding: 50px 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .gap-box:hover {
+      transform: translateY(-15px);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    .gap-icon {
+      font-size: 50px;
+      margin-bottom: 20px;
+    }
+
+    .gap-title {
+      font-family: var(--serif);
+      font-size: 24px;
+      font-weight: 600;
+      margin-bottom: 15px;
+      color: var(--text);
+    }
+
+    .gap-copy {
+      font-size: 15px;
+      line-height: 1.8;
+      color: var(--muted);
+    }
+
+    .gap-divider {
+      font-size: 40px;
+      color: var(--gold);
+      text-align: center;
+    }
+
+    .gap-problem {
+      background: rgba(212, 165, 116, 0.1);
+      border-left: 4px solid var(--gold);
+      padding: 40px;
+      border-radius: 8px;
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--text);
+      text-align: center;
+    }
+
+    /* ─────────────────────────────────────────────────────────
+       SLIDE 3: THE PILLARS
+    ───────────────────────────────────────────────────────────── */
+    .slide.pillars-slide {
+      background: linear-gradient(135deg, #f5f1ed 0%, #fdfaf7 100%);
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 40px;
+    }
+
+    .pillar-card {
+      padding: 50px 40px;
+      border-radius: 12px;
+      color: white;
+      text-align: center;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .pillar-card:hover {
+      transform: translateY(-15px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+    }
+
+    .pillar-card.doli { background: linear-gradient(135deg, var(--doli), #9B6B55); }
+    .pillar-card.dholki { background: linear-gradient(135deg, var(--dholki), #4A8570); }
+    .pillar-card.daiquiri { background: linear-gradient(135deg, var(--daiquiri), #5A6A9A); }
+
+    .pillar-icon {
+      font-size: 60px;
+      margin-bottom: 20px;
+    }
+
+    .pillar-name {
+      font-family: var(--serif);
+      font-size: 28px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .pillar-subtitle {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      opacity: 0.85;
+      margin-bottom: 20px;
+    }
+
+    .pillar-description {
+      font-size: 15px;
+      line-height: 1.7;
+      opacity: 0.95;
+    }
+
+    /* ─────────────────────────────────────────────────────────
+       SLIDE 4: GRAVITY METHOD
+    ───────────────────────────────────────────────────────────── */
+    .slide.gravity-slide {
+      background: linear-gradient(135deg, #fdfaf7 0%, #f5f1ed 100%);
+    }
+
+    .gravity-intro {
+      font-size: 18px;
+      text-align: center;
+      color: var(--muted);
+      margin-bottom: 60px;
+      line-height: 1.8;
+      max-width: 900px;
+    }
+
+    .gravity-visual {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .weight-bars {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 50px;
+      height: 350px;
+    }
+
+    .bar-group {
+      text-align: center;
+    }
+
+    .bar {
+      width: 80px;
+      border-radius: 8px 8px 0 0;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .bar:hover {
+      filter: brightness(1.15);
+    }
+
+    .bar.doli { background: linear-gradient(180deg, var(--doli), #9B6B55); height: 210px; }
+    .bar.dholki { background: linear-gradient(180deg, var(--dholki), #4A8570); height: 240px; }
+    .bar.daiquiri { background: linear-gradient(180deg, var(--daiquiri), #5A6A9A); height: 150px; }
+
+    .bar-label {
+      font-family: var(--serif);
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .bar-value {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .gravity-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .gravity-step {
+      background: white;
+      padding: 25px;
+      border-left: 4px solid var(--gold);
+      border-radius: 8px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .gravity-step:hover {
+      transform: translateX(10px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+    }
+
+    .gravity-step-title {
+      font-family: var(--serif);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--doli);
+      margin-bottom: 8px;
+    }
+
+    .gravity-step-text {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ─────────────────────────────────────────────────────────
+       SLIDE 5: EXCLUSIVE IP PITCH
+    ───────────────────────────────────────────────────────────── */
+    .slide.ip-slide {
+      background: linear-gradient(135deg, #f5f1ed 0%, #fdfaf7 100%);
+    }
+
+    .ip-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 60px;
+    }
+
+    .ip-card {
+      background: white;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .ip-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+      border-top: 3px solid var(--gold);
+    }
+
+    .ip-icon {
+      font-size: 40px;
+      margin-bottom: 15px;
+    }
+
+    .ip-card-title {
+      font-family: var(--serif);
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .ip-card-text {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .ip-highlight {
+      background: rgba(212, 165, 116, 0.12);
+      border-left: 4px solid var(--gold);
+      padding: 40px;
+      border-radius: 8px;
+    }
+
+    .ip-highlight-title {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--doli);
+      margin-bottom: 15px;
+    }
+
+    .ip-highlight-text {
+      font-size: 15px;
+      line-height: 1.8;
+      color: var(--text);
+    }
+
+    /* ─────────────────────────────────────────────────────────
+       SLIDE 6: VALUE PROPOSITION
+    ───────────────────────────────────────────────────────────── */
+    .slide.value-slide {
+      background: linear-gradient(135deg, #fdfaf7 0%, #f5f1ed 100%);
+    }
+
+    .folder-section {
+      background: white;
+      border: 2px solid var(--gold);
+      border-radius: 12px;
+      padding: 50px;
+      margin-bottom: 60px;
+      box-shadow: 0 8px 30px rgba(212, 165, 116, 0.15);
+    }
+
+    .folder-title {
+      font-family: var(--serif);
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--doli);
+      margin-bottom: 30px;
+    }
+
+    .folder-contents {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 20px;
+    }
+
+    .folder-item {
+      background: rgba(124, 77, 58, 0.05);
+      padding: 20px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+      text-align: center;
+      border-left: 3px solid var(--gold);
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 30px;
+    }
+
+    .timeline-phase {
+      background: white;
+      padding: 40px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .timeline-phase:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    .timeline-icon {
+      font-size: 45px;
+      margin-bottom: 15px;
+    }
+
+    .timeline-label {
+      font-family: var(--serif);
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .timeline-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ─────────────────────────────────────────────────────────
+       SLIDE 7: TOOLS & OFFERINGS
+    ───────────────────────────────────────────────────────────── */
+    .slide.tools-slide {
+      background: linear-gradient(135deg, #f5f1ed 0%, #fdfaf7 100%);
+    }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 30px;
+    }
+
+    .tool-card {
+      background: white;
+      padding: 40px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .tool-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+      border-top: 3px solid var(--gold);
+    }
+
+    .tool-icon {
+      font-size: 50px;
+      margin-bottom: 20px;
+    }
+
+    .tool-name {
+      font-family: var(--serif);
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .tool-desc {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* ─────────────────────────────────────────────────────────
+       SLIDE 8: CONVERSION
+    ───────────────────────────────────────────────────────────── */
+    .slide.conversion-slide {
+      background: linear-gradient(135deg, #fdfaf7 0%, #f5f1ed 100%);
+    }
+
+    .conversion-headline {
+      font-family: var(--serif);
+      font-size: 48px;
+      font-weight: 600;
+      text-align: center;
+      color: var(--doli);
+      margin-bottom: 20px;
+    }
+
+    .conversion-subline {
+      font-family: var(--serif);
+      font-size: 24px;
+      font-weight: 300;
+      font-style: italic;
+      text-align: center;
+      color: var(--gold);
+      margin-bottom: 80px;
+    }
+
+    .offerings-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 60px;
+    }
+
+    .offering-card {
+      background: white;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s ease;
+      border-top: 3px solid var(--gold);
+      cursor: pointer;
+    }
+
+    .offering-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    .offering-number {
+      display: inline-block;
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, var(--gold), var(--rust));
+      color: white;
+      border-radius: 50%;
+      line-height: 50px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 20px;
+      margin-bottom: 15px;
+    }
+
+    .offering-title {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 15px;
+    }
+
+    .offering-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .offering-item {
+      font-size: 14px;
+      color: var(--muted);
+      padding-left: 25px;
+      position: relative;
+      line-height: 1.6;
+    }
+
+    .offering-item::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: var(--gold);
+      font-weight: bold;
+    }
+
+    .cta-button {
+      background: linear-gradient(135deg, var(--gold), var(--rust));
+      color: white;
+      padding: 20px 60px;
+      border: none;
+      border-radius: 50px;
+      font-family: var(--serif);
+      font-size: 18px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 10px 30px rgba(212, 165, 116, 0.3);
+    }
+
+    .cta-button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 15px 45px rgba(212, 165, 116, 0.4);
+    }
+
+    /* ─────────────────────────────────────────────────────────
+       RESPONSIVE
+    ───────────────────────────────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .slide { padding: 60px 40px; }
+      .pain-grid, .pillars-grid, .ip-grid, .offerings-grid, .tools-grid { grid-template-columns: 1fr; }
+      .gap-compare { grid-template-columns: 1fr; }
+      .folder-contents, .timeline, .gravity-visual { grid-template-columns: 1fr; }
+      .slide-title { font-size: 40px; }
+    }
+
+    @media (max-width: 768px) {
+      .slide { padding: 40px 20px; }
+      .slide-title { font-size: 32px; }
+      .slide-subtitle { font-size: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="deck">
+
+  <!-- SLIDE 1: PAIN POINTS -->
+  <div class="slide pain-intro">
+    <div class="slide-content">
+      <div class="slide-title">The Reality</div>
+      <div class="slide-subtitle">5 Things Stopping You From The Wedding You Actually Want</div>
+      
+      <div class="pain-grid">
+        <div class="pain-card pp1">
+          <div class="pain-number">1</div>
+          <div class="pain-title">Decision Fatigue</div>
+          <div class="pain-desc">400+ vendor categories, no clear sequence, endless choices overwhelming you.</div>
+          <div class="pain-solution">✓ Decision map first</div>
+        </div>
+
+        <div class="pain-card pp2">
+          <div class="pain-number">2</div>
+          <div class="pain-title">Family Friction</div>
+          <div class="pain-desc">Two families, two expectations, one wedding. Compromise everywhere.</div>
+          <div class="pain-solution">✓ Align everyone first</div>
+        </div>
+
+        <div class="pain-card pp3">
+          <div class="pain-number">3</div>
+          <div class="pain-title">Planners Don't Decide</div>
+          <div class="pain-desc">They execute perfectly. You figure out what you want. Alone.</div>
+          <div class="pain-solution">✓ Discovery phase first</div>
+        </div>
+
+        <div class="pain-card pp4">
+          <div class="pain-number">4</div>
+          <div class="pain-title">Budget Leakage</div>
+          <div class="pain-desc">40–60% of budget goes to things you don't care about. By default.</div>
+          <div class="pain-solution">✓ Budget framework first</div>
+        </div>
+
+        <div class="pain-card pp5">
+          <div class="pain-number">5</div>
+          <div class="pain-title">Could Be Anyone's</div>
+          <div class="pain-desc">Templates replace intention. Your wedding looks like everyone else's.</div>
+          <div class="pain-solution">✓ Extract what's you</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 2: THE GAP -->
+  <div class="slide gap-slide">
+    <div class="slide-content">
+      <div class="slide-title">The Gap Nobody Bridges</div>
+      
+      <div class="gap-compare">
+        <div class="gap-box">
+          <div class="gap-icon">🎪</div>
+          <div class="gap-title">Full DIY</div>
+          <div class="gap-copy">You own everything. You make all the decisions. No guidance on what matters. Beautiful when it works. Chaos when it doesn't.</div>
+        </div>
+
+        <div class="gap-divider">↔</div>
+
+        <div class="gap-box">
+          <div class="gap-icon">📋</div>
+          <div class="gap-title">Hand to Planner</div>
+          <div class="gap-copy">They execute perfectly. Vendors selected, logistics flawless. But figuring out what you want? That's entirely on you.</div>
+        </div>
+      </div>
+
+      <div class="gap-problem">
+        Nobody helps you figure out what matters to you BEFORE planning begins.
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 3: THE PILLARS -->
+  <div class="slide pillars-slide">
+    <div class="slide-content">
+      <div class="slide-title">Our Three-Pronged Approach</div>
+      <div class="slide-subtitle" style="margin-bottom: 60px;">DDD</div>
+      
+      <div class="pillars-grid">
+        <div class="pillar-card doli">
+          <div class="pillar-icon">🪔</div>
+          <div class="pillar-name">Doli</div>
+          <div class="pillar-subtitle">Ceremony · Soul · Legacy</div>
+          <div class="pillar-description">The ritual. Your grandmother's blessing. The moment that's sacred. The spiritual center that makes this a wedding.</div>
+        </div>
+
+        <div class="pillar-card dholki">
+          <div class="pillar-icon">🥁</div>
+          <div class="pillar-name">Dholki</div>
+          <div class="pillar-subtitle">People · Energy · Joy</div>
+          <div class="pillar-description">The celebration. Your friends' laughter. The music that makes people move. Community showing up for you.</div>
+        </div>
+
+        <div class="pillar-card daiquiri">
+          <div class="pillar-icon">🍸</div>
+          <div class="pillar-name">Daiquiri</div>
+          <div class="pillar-subtitle">Aesthetic · Indulgence · Detail</div>
+          <div class="pillar-description">The beauty. The visual identity. The atmosphere. What the moment looks like, tastes like, feels like.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 4: GRAVITY METHOD -->
+  <div class="slide gravity-slide">
+    <div class="slide-content">
+      <div class="slide-title">The Gravity Method</div>
+      <div class="gravity-intro">
+        Every wedding has a center of gravity — the things that truly matter. Most couples never find it until after the wedding is over. We find it for you. Before you spend anything.
+      </div>
+
+      <div class="gravity-visual">
+        <div>
+          <div class="weight-bars">
+            <div class="bar-group">
+              <div class="bar doli"></div>
+              <div class="bar-label">Doli</div>
+              <div class="bar-value">7/10</div>
+            </div>
+            <div class="bar-group">
+              <div class="bar dholki"></div>
+              <div class="bar-label">Dholki</div>
+              <div class="bar-value">8/10</div>
+            </div>
+            <div class="bar-group">
+              <div class="bar daiquiri"></div>
+              <div class="bar-label">Daiquiri</div>
+              <div class="bar-value">5/10</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="gravity-steps">
+          <div class="gravity-step">
+            <div class="gravity-step-title">Individual Clarity</div>
+            <div class="gravity-step-text">What does YOUR wedding need to feel like? What matters to you?</div>
+          </div>
+          <div class="gravity-step">
+            <div class="gravity-step-title">Partner Alignment</div>
+            <div class="gravity-step-text">Where do your visions overlap? Where do they differ? How do we bridge?</div>
+          </div>
+          <div class="gravity-step">
+            <div class="gravity-step-title">Family Understanding</div>
+            <div class="gravity-step-text">What's non-negotiable? Where's the real tension? How do we resolve it?</div>
+          </div>
+          <div class="gravity-step">
+            <div class="gravity-step-title">Unified Direction</div>
+            <div class="gravity-step-text">Everyone signs off. One document. One north star. 12 months of clarity.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 5: EXCLUSIVE IP PITCH -->
+  <div class="slide ip-slide">
+    <div class="slide-content">
+      <div class="slide-title">Our Proprietary Weight Mapping System</div>
+
+      <div class="ip-grid">
+        <div class="ip-card">
+          <div class="ip-icon">🔬</div>
+          <div class="ip-card-title">Tested & Proven</div>
+          <div class="ip-card-text">Developed after hundreds of hours of research and multiple rounds of testing across 50+ couples. This isn't theory. This works.</div>
+        </div>
+
+        <div class="ip-card">
+          <div class="ip-icon">🎨</div>
+          <div class="ip-card-title">Deeply Personal</div>
+          <div class="ip-card-text">We don't apply templates. We extract. Look, feel, taste, understand personality. Your wedding should BE you.</div>
+        </div>
+
+        <div class="ip-card">
+          <div class="ip-icon">🔐</div>
+          <div class="ip-card-title">Proprietary IP</div>
+          <div class="ip-card-text">Our weight mapping algorithm is trademarked and exclusive to DDD. No other planner in India uses this system.</div>
+        </div>
+
+        <div class="ip-card">
+          <div class="ip-icon">✨</div>
+          <div class="ip-card-title">Complete Solutioning</div>
+          <div class="ip-card-text">We don't just identify what matters. We solve for it completely. Budget, vendors, timeline—all mapped to your gravity.</div>
+        </div>
+      </div>
+
+      <div class="ip-highlight">
+        <div class="ip-highlight-title">The Promise</div>
+        <div class="ip-highlight-text">
+          We want people to attend your wedding and leave saying: "That was SO them." People should know unique things about you just by experiencing your wedding. That's personalization. That's the difference our system makes.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 6: VALUE PROPOSITION -->
+  <div class="slide value-slide">
+    <div class="slide-content">
+      <div class="slide-title">What You Get: A Complete System</div>
+
+      <div class="folder-section">
+        <div class="folder-title">📁 Your Wedding Master Folder</div>
+        <div class="folder-contents">
+          <div class="folder-item">📊 Weight Map Scores</div>
+          <div class="folder-item">🎯 DDD Personality Brief</div>
+          <div class="folder-item">📋 Non-Negotiables List</div>
+          <div class="folder-item">👥 Family Dynamics Map</div>
+          <div class="folder-item">💰 Budget Breakdown</div>
+          <div class="folder-item">📅 Master Timeline</div>
+        </div>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-phase">
+          <div class="timeline-icon">🔍</div>
+          <div class="timeline-label">Discovery Phase</div>
+          <div class="timeline-desc">Four structured conversations. Complete clarity. 3 weeks. Individual → Couple → Families → All together.</div>
+        </div>
+
+        <div class="timeline-phase">
+          <div class="timeline-icon">🎪</div>
+          <div class="timeline-label">Wedding Week</div>
+          <div class="timeline-desc">All logistics coordinated. Vendors aligned. Timeline executed perfectly. You show up and celebrate.</div>
+        </div>
+
+        <div class="timeline-phase">
+          <div class="timeline-icon">📸</div>
+          <div class="timeline-label">Post-Wedding</div>
+          <div class="timeline-desc">Debrief. Feedback. A memory of how we got here. Your wedding story becomes part of your story.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 7: TOOLS -->
+  <div class="slide tools-slide">
+    <div class="slide-content">
+      <div class="slide-title">Your Complete Toolkit</div>
+
+      <div class="tools-grid">
+        <div class="tool-card">
+          <div class="tool-icon">🎨</div>
+          <div class="tool-name">Mood Board</div>
+          <div class="tool-desc">Personalized visual identity. Colors, textures, mood, atmosphere. What your wedding feels like.</div>
+        </div>
+
+        <div class="tool-card">
+          <div class="tool-icon">📖</div>
+          <div class="tool-name">Wedding Mindmap</div>
+          <div class="tool-desc">Complete blueprint. 100+ decision points across Doli, Dholki, Daiquiri. Nothing forgotten.</div>
+        </div>
+
+        <div class="tool-card">
+          <div class="tool-icon">🏪</div>
+          <div class="tool-name">Vendor Directory</div>
+          <div class="tool-desc">Curated and personalized list. The RIGHT vendors for your wedding. Vetted. Aligned. Ready.</div>
+        </div>
+
+        <div class="tool-card">
+          <div class="tool-icon">💰</div>
+          <div class="tool-name">Budget Tracker</div>
+          <div class="tool-desc">Real-time breakdown. Where your money goes and why. Full transparency. No surprises.</div>
+        </div>
+
+        <div class="tool-card">
+          <div class="tool-icon">✅</div>
+          <div class="tool-name">Planning Tracker</div>
+          <div class="tool-desc">Master checklist. What needs to happen. When. Who's responsible. Never behind.</div>
+        </div>
+
+        <div class="tool-card">
+          <div class="tool-icon">👥</div>
+          <div class="tool-name">Guest Management</div>
+          <div class="tool-desc">Guest list, RSVPs, seating, dietary needs. Every guest, every detail. Organized.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 8: CONVERSION -->
+  <div class="slide conversion-slide">
+    <div class="slide-content">
+      <div class="conversion-headline">We Architect AND Build</div>
+      <div class="conversion-subline">From Vision to Reality. We Do Both.</div>
+
+      <div class="offerings-grid">
+        <div class="offering-card">
+          <div class="offering-number">1</div>
+          <div class="offering-title">The Compass</div>
+          <div class="offering-list">
+            <div class="offering-item">Four discovery conversations</div>
+            <div class="offering-item">Your weight map & brief</div>
+            <div class="offering-item">Family alignment</div>
+            <div class="offering-item">Decision framework</div>
+            <div class="offering-item">Strategic vendor direction</div>
+          </div>
+        </div>
+
+        <div class="offering-card">
+          <div class="offering-number">2</div>
+          <div class="offering-title">Tiered Planning</div>
+          <div class="offering-list">
+            <div class="offering-item">Everything in The Compass</div>
+            <div class="offering-item">Vendor selection guidance</div>
+            <div class="offering-item">Budget mapping</div>
+            <div class="offering-item">Timeline management</div>
+            <div class="offering-item">Ongoing strategic support</div>
+          </div>
+        </div>
+
+        <div class="offering-card">
+          <div class="offering-number">3</div>
+          <div class="offering-title">The Complete</div>
+          <div class="offering-list">
+            <div class="offering-item">Everything above, PLUS</div>
+            <div class="offering-item">Full vendor management</div>
+            <div class="offering-item">Day-of coordination</div>
+            <div class="offering-item">Problem solving partner</div>
+            <div class="offering-item">White-glove execution</div>
+          </div>
+        </div>
+
+        <div class="offering-card">
+          <div class="offering-number">4</div>
+          <div class="offering-title">The Promise</div>
+          <div class="offering-list">
+            <div class="offering-item">Complete clarity before chaos</div>
+            <div class="offering-item">No guessing. No compromise.</div>
+            <div class="offering-item">Your wedding. Your way.</div>
+            <div class="offering-item">Everyone heard. Everyone aligned.</div>
+            <div class="offering-item">A wedding that's authentically YOU.</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="text-align: center; margin-top: 60px;">
+        <button class="cta-button">Let's Start Your Journey</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
